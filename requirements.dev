@@ -1,0 +1,42 @@
+# Development Dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Include base requirements
+-r requirements.txt
+
+# ============================================================================
+# Development Tools
+# ============================================================================
+ipython>=8.14.0             # Enhanced Python shell
+jupyter>=1.0.0              # Jupyter notebooks for test development
+
+# ============================================================================
+# Debugging
+# ============================================================================
+ipdb>=0.13.13               # IPython debugger
+pdbpp>=0.10.3               # Enhanced Python debugger
+
+# ============================================================================
+# Code Quality
+# ============================================================================
+black>=23.7.0               # Code formatter
+flake8>=6.1.0               # Linting
+mypy>=1.5.0                 # Static type checking
+pylint>=2.17.0              # Code analysis
+isort>=5.12.0               # Import sorting
+bandit>=1.7.5               # Security linting
+safety>=2.3.5               # Check for security vulnerabilities
+
+# ============================================================================
+# Testing Enhancements
+# ============================================================================
+pytest-watch>=4.2.0         # Auto-run tests on file changes
+pytest-randomly>=3.13.0     # Randomize test order
+pytest-mock>=3.11.1         # Enhanced mocking
+responses>=0.23.0           # Mock HTTP requests
+
+# ============================================================================
+# Documentation
+# ============================================================================
+sphinx>=7.1.0               # Documentation generation
+sphinx-rtd-theme>=1.3.0     # ReadTheDocs theme
