@@ -421,7 +421,7 @@ def load_config(env_file: Optional[Path] = None) -> Config:
         config = Config(**config_dict)
         return config
     except Exception as e:
-        raise ValueError(f"Configuration validation failed: {e}")
+        raise ValueError(f"Configuration validation failed: {e}") from e
 
 
 # Singleton instance
@@ -442,6 +442,7 @@ def get_config(reload: bool = False) -> Config:
         >>> config = get_config()
         >>> print(config.n8n.base_url)
     """
+    # pylint: disable=global-statement
     global _config_instance
 
     if _config_instance is None or reload:
@@ -452,6 +453,7 @@ def get_config(reload: bool = False) -> Config:
 
 def reset_config():
     """Reset the singleton configuration instance. Useful for testing."""
+    # pylint: disable=global-statement
     global _config_instance
     _config_instance = None
 
@@ -477,14 +479,14 @@ if __name__ == "__main__":
 
     print("Loading configuration...")
     try:
-        config = load_config()
+        loaded_config = load_config()
         print("✓ Configuration loaded successfully!")
         print("\nConfiguration summary:")
-        print(f"  n8n URL: {config.n8n.base_url}")
-        print(f"  Workflow ID: {config.workflow.workflow_id}")
-        print(f"  Log Level: {config.logging.log_level}")
-        print(f"  Test Timeout: {config.test.test_timeout}s")
-        print(f"  Environment: {config.cicd.environment}")
+        print(f"  n8n URL: {loaded_config.n8n.base_url}")
+        print(f"  Workflow ID: {loaded_config.workflow.workflow_id}")
+        print(f"  Log Level: {loaded_config.logging.log_level}")
+        print(f"  Test Timeout: {loaded_config.test.test_timeout}s")
+        print(f"  Environment: {loaded_config.cicd.environment}")
 
     except ValueError as e:
         print(f"✗ Configuration error: {e}")
